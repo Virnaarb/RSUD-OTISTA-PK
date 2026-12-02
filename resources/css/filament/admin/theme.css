@@ -1,0 +1,14 @@
+@import "/vendor/filament/filament/resources/css/theme.css";
+
+/* Custom ringan */
+:root {
+  --fi-primary: 245 158 11;
+}
+
+.fi-sidebar {
+  border-right: 1px solid rgba(148, 163, 184, .35);
+}
+
+.fi-topbar {
+  border-bottom: 1px solid rgba(148, 163, 184, .35);
+}
