@@ -6,10 +6,12 @@ use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithStrictNullComparison;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class RekapPenilaianExport implements FromCollection, WithHeadings, WithMapping, WithStyles
+// WithStrictNullComparison: supaya angka 0 tetap tertulis "0", bukan sel kosong
+class RekapPenilaianExport implements FromCollection, WithHeadings, WithMapping, WithStrictNullComparison, WithStyles
 {
     public function __construct(private Collection $rows) {}
 
