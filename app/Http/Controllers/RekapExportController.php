@@ -35,16 +35,17 @@ class RekapExportController extends Controller
         $mulai = $request->date('mulai')?->toDateString() ?? now()->startOfMonth()->toDateString();
         $selesai = $request->date('selesai')?->toDateString() ?? now()->toDateString();
 
-        $rows = DB::table('ratings')
-            ->join('penilaians', 'penilaians.id', '=', 'ratings.penilaian_id')
-            ->join('karyawans', 'karyawans.id', '=', 'ratings.karyawan_id')
+        // Data penilaian per karyawan ada di tabel penilaian_details (bukan ratings)
+        $rows = DB::table('penilaian_details')
+            ->join('penilaians', 'penilaians.id', '=', 'penilaian_details.penilaian_id')
+            ->join('karyawans', 'karyawans.id', '=', 'penilaian_details.karyawan_id')
             ->whereBetween('penilaians.created_at', [$mulai . ' 00:00:00', $selesai . ' 23:59:59'])
             ->selectRaw("
                 karyawans.nama as nama,
                 karyawans.jabatan as jabatan,
-                SUM(CASE WHEN ratings.nilai='baik' THEN 1 ELSE 0 END) as baik,
-                SUM(CASE WHEN ratings.nilai='biasa' THEN 1 ELSE 0 END) as biasa,
-                SUM(CASE WHEN ratings.nilai='buruk' THEN 1 ELSE 0 END) as buruk,
+                SUM(CASE WHEN penilaian_details.nilai='baik' THEN 1 ELSE 0 END) as baik,
+                SUM(CASE WHEN penilaian_details.nilai='biasa' THEN 1 ELSE 0 END) as biasa,
+                SUM(CASE WHEN penilaian_details.nilai='buruk' THEN 1 ELSE 0 END) as buruk,
                 COUNT(*) as total
             ")
             ->groupBy('karyawans.nama', 'karyawans.jabatan')

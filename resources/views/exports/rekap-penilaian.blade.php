@@ -24,8 +24,10 @@
         $rows = $rows ?? collect();
 
         $total = (int) ($rows->sum('total') ?? 0);
-        $sangatRamah = (int) ($rows->sum('baik') ?? 0);
-        $ramah = (int) ($rows->sum('biasa') ?? 0);
+        // Label disamakan dengan pilihan di halaman penilaian:
+        // baik = Ramah, biasa = Kurang Ramah, buruk = Tidak Ramah
+        $ramah = (int) ($rows->sum('baik') ?? 0);
+        $kurangRamah = (int) ($rows->sum('biasa') ?? 0);
         $tidakRamah = (int) ($rows->sum('buruk') ?? 0);
     @endphp
 
@@ -33,8 +35,8 @@
 
     <div class="summary">
         <span><strong>Total:</strong> {{ $total }}</span>
-        <span><strong>Sangat Ramah:</strong> {{ $sangatRamah }}</span>
         <span><strong>Ramah:</strong> {{ $ramah }}</span>
+        <span><strong>Kurang Ramah:</strong> {{ $kurangRamah }}</span>
         <span><strong>Tidak Ramah:</strong> {{ $tidakRamah }}</span>
     </div>
 
@@ -43,8 +45,8 @@
             <tr>
                 <th style="width: 38%;">Nama</th>
                 <th style="width: 22%;">Jabatan</th>
-                <th class="num nowrap" style="width: 10%;">Sangat Ramah</th>
                 <th class="num" style="width: 10%;">Ramah</th>
+                <th class="num nowrap" style="width: 10%;">Kurang Ramah</th>
                 <th class="num nowrap" style="width: 10%;">Tidak Ramah</th>
                 <th class="num" style="width: 10%;">Total</th>
             </tr>

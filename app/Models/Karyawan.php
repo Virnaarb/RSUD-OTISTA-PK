@@ -26,6 +26,15 @@ class Karyawan extends Model
     }
 
     /**
+     * Status tersimpan sebagai teks ("Aktif"/"aktif"/"Nonaktif"),
+     * jadi dicek tanpa membedakan huruf besar/kecil.
+     */
+    public function isAktif(): bool
+    {
+        return strcasecmp((string) $this->status, 'Aktif') === 0;
+    }
+
+    /**
      * URL foto untuk ditampilkan.
      * - Jika ada foto: URL dari storage disk "public"
      * - Jika kosong: fallback SVG avatar (data URI)
